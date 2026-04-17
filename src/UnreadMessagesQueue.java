@@ -21,7 +21,7 @@ public class UnreadMessagesQueue {
 
     }
 
-    public Node dequeue(){
+    public synchronized Node dequeue(){
 
         /**This method removes the node in order (FIFO) using
           the pointer firstNode and returns the first Node until
@@ -47,7 +47,7 @@ public class UnreadMessagesQueue {
 
     }
 
-    public void enqueue(JSONObject message) {
+    public synchronized void enqueue(JSONObject message) {
 
 
         //adds messages to the queue of messages that are waiting to be read
@@ -64,7 +64,7 @@ public class UnreadMessagesQueue {
 
 
 
-    public boolean isEmpty(){
+    public synchronized boolean isEmpty(){
         // checks if there are messages that we can dequeue or not
         return firstNode==null;
     }
