@@ -107,11 +107,6 @@ public class ClientSession implements Runnable{
             Socket recevierSocket = clients.get(receiver);
             if(null==recevierSocket)
             {
-                if(!isVerified){ // Only skip verification message
-
-                    isVerified=true;
-                    return;
-                }
 
 
                 // Send error message back to sender
@@ -153,12 +148,13 @@ public class ClientSession implements Runnable{
     private void readFromClient(String message) {
         //we'll read from the client
 
-            if(!isVerified){
-                JSONObject jo = new JSONObject(message);
-                name =jo.getString("Name");
-                System.out.println(name+ " has been connected");
-                clients.put(name,socket);
-            }
+ 
+        if(!isVerified){
+            name = jo.getString("Name");
+            clients.put(name, socket);
+            isVerified = true;
+            return;
+        }
 
         else {
                  JSONObject jo = new JSONObject(message);
